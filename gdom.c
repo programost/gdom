@@ -161,8 +161,8 @@ void draw_field(void) {
     } else {
         printf("Ammo: %d/%d                   \n", ammo, MAX_AMMO);
     }
-    printf("WASD/стрелки - движение, G - стрельба, Q - выход\n");
-    printf("Монстры двигаются медленнее (через ход)\n");
+    printf("WASD/arrows - move, G - shoot, Q - quit\n");
+    printf("Monsters move slower (every other turn)\n");
     fflush(stdout);
 }
 
@@ -291,7 +291,6 @@ void update_bullets(void) {
         }
         int hit = 0;
         for (int j = 0; j < monster_count; j++) {
-            // Проверка попадания в область 3x3 вокруг монстра (хитбокс)
             int mx = monsters[j].x, my = monsters[j].y;
             if (abs(nx - mx) <= 1 && abs(ny - my) <= 1) {
                 monsters[j] = monsters[monster_count-1];
@@ -316,10 +315,10 @@ int fire_bullet(void) {
             bullets[i].dx = last_dx;
             bullets[i].dy = last_dy;
             bullets[i].active = 1;
-            return 1; // пуля создана
+            return 1;
         }
     }
-    return 0; // нет места для пули
+    return 0;
 }
 
 void generate_sparse_walls(void) {
@@ -459,14 +458,11 @@ int main() {
                     ammo--;
                     if (ammo == 0) reload_start = time(NULL);
                 }
-                // Двигаем пули сразу после выстрела (в том же ходу)
                 update_bullets();
             }
-            // После выстрела пропускаем движение игрока и монстров
             continue;
         }
 
-        // Обработка движения
         int dx = 0, dy = 0;
         switch (cmd) {
             case 'w': dy = -1; break;
